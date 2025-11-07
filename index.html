@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotated Love Cards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .love-cards {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            perspective: 1000px;
+        }
+
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: var(--i);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background-color: rgba(255, 255, 255, 0.9);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 300px;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            overflow: hidden;
+            transform-origin: center center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .card-header {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .card:hover .card-header {
+            transform: translateY(0);
+        }
+
+        .arrows {
+            display: flex;
+            gap: 1rem;
+            position: absolute;
+            top: 50%;
+            right: 20%;
+            transform: translateY(-50%);
+            flex-direction: column;
+
+            @media (max-width: 767px) {
+                top: 10%;
+                right: 5%;
+            }
+        }
+
+        .arrows i {
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .arrows i:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05);
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .love-cards {
+                height: 350px;
+            }
+
+            .card {
+                height: 250px;
+                max-width: 350px;
+            }
+
+            .card-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .card-header p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .love-cards {
+                height: 300px;
+            }
+
+            .card {
+                height: 220px;
+                max-width: 300px;
+                padding: 15px;
+            }
+
+            .card-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .card-header p {
+                font-size: 0.85rem;
+            }
+
+            .arrows i {
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="love-cards">
+            <div class="card" style="--i: 1">
+                <div class="card-header">
+                    <h2>💫 The First Time We Met 💫</h2>
+                    <p>That day changed everything... 💞</p>
+                    <p>It was on 22/2/2025, at 3:17 AM — a Saturday. 🌙</p>
+                    <p>We were playing PUBG back then, just two strangers laughing through the night. 🎮😂</p>
+                    <p>Later, we kept talking on Instagram, and you told me you hated my name 😂 — I still laugh every
+                        time I remember that. 🥰</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 2">
+                <div class="card-header">
+                    <h2>🎯 You Being My Target 😂</h2>
+                    <p>Do you remember that day in Ramadan when I told you, 🌙</p>
+                    <p>“You’re my target, and I’ll make it happen — I’ll marry you, whether you like it or not.” 😂😂💍
+                    </p>
+                    <p>And thank God, I actually did. 😂🥰🙏</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 3">
+                <div class="card-header">
+                    <h2>💖 I Love You 🥰</h2>
+                    <p>11/5/2025 — it was a Sunday. ☀️</p>
+                    <p>The day you told me you loved me. 🥹💞</p>
+                    <p>That day, you made me the happiest man alive — I swear, no words could ever describe that
+                        feeling. 🥰🥰🥰💫</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 4">
+                <div class="card-header">
+                    <h2>🌧️ When I Feel Down, You Fix Me 💞</h2>
+                    <p>Sometimes I feel lost, tired, or broken inside... 💔</p>
+                    <p>But then you come, with your calm voice and gentle words, and suddenly everything feels okay
+                        again. 🥺✨</p>
+                    <p>You don’t just heal me — you *complete* me. ❤️‍🩹</p>
+                    <p>You’re my peace in chaos, my comfort in pain, and my smile in sadness. 🫶💫</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 5">
+                <div class="card-header">
+                    <h2>😊 Smiling 🥰</h2>
+                    <p>You’ve always known how to make me smile — you complete me. 💫❤️</p>
+                    <p>Your laughter is my favorite sound in the world. 😍</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 6">
+                <div class="card-header">
+                    <h2>🥺 How Cute You Are ✨</h2>
+                    <p>Your cuteness is beyond words — it’s the kind that melts hearts effortlessly. 💖</p>
+                    <p>The way you smile, the sparkle in your eyes, the way you talk — everything about you is just
+                        *adorable*. 😍</p>
+                    <p>Even when you’re mad or pretending to be serious, you’re still the sweetest thing ever. 🥹💞</p>
+                    <p>I swear, your cuteness should be illegal — it drives me crazy every single time. 😂❤️</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 7">
+                <div class="card-header">
+                    <h2>👀 Seeing You for the First Time ❤️</h2>
+                    <p>31/8/2025 — it was a Sunday too 😂☀️</p>
+                    <p>That was the day I came to talk to your father and meet your family. 🏠</p>
+                    <p>I was living a dream just by seeing you, talking to you, being near you. 💭💖</p>
+                    <p>That moment made me happier than I’d ever been. ❤️‍🔥</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 8">
+                <div class="card-header">
+                    <h2>💍 El-Fateha Day 🥰🥰</h2>
+                    <p>19/9/2025 — a Friday. 🌸 That was the most perfect day of my entire life. 💞</p>
+                    <p>Just seeing you filled my heart with joy. 🥹</p>
+                    <p>You were breathtaking that day — flawless in every way. 💫</p>
+                    <p>I swear, I love you endlessly. 🥰🥰❤️</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 9">
+                <div class="card-header">
+                    <h2>💎 The Jewelry Day 🥰</h2>
+                    <p>24/10/2025 — a Friday. That day, I felt a little down because I thought you were upset — about
+                        the jewelry, about everything. 😔</p>
+                    <p>But thank God, the day turned into one of my most cherished memories. 🥹💞🥰</p>
+                </div>
+            </div>
+
+            <div class="card" style="--i: 10">
+                <div class="card-header">
+                    <h2>🎂 Your Birthday 🎉</h2>
+                    <p>4/11/2003 — a Tuesday in Ramadan, the day you came into this world. 🌙</p>
+                    <p>Your arrival defined perfection — you made life brighter just by being in it. ✨</p>
+                    <p>I swear, I’m so proud of you, my world. Happy birthday, my everything. 🥰🎈</p>
+                    <p>I wish to live this life — and the next — by your side, always. ❤️♾️</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrows">
+            <i class="fa-solid fa-chevron-up" id="up-arrow"></i>
+            <i class="fa-solid fa-chevron-down" id="down-arrow"></i>
+        </div>
+    </div>
+
+
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const upArrow = document.getElementById('up-arrow');
+        const downArrow = document.getElementById('down-arrow');
+
+        // Rotation pattern for cards
+        const rotationPattern = [
+            { deg: 15, direction: 'right' },
+            { deg: 15, direction: 'left' },
+            { deg: 25, direction: 'right' },
+            { deg: 25, direction: 'left' },
+            { deg: 35, direction: 'right' },
+            { deg: 35, direction: 'left' },
+            { deg: 45, direction: 'right' },
+            { deg: 45, direction: 'left' },
+            { deg: 55, direction: 'right' },
+            { deg: 55, direction: 'left' }
+        ];
+
+        // Set background images and initial rotation
+        cards.forEach((card, index) => {
+            const imageUrl = `./images/img (${index + 1}).jpg`;
+            card.style.backgroundImage = `url("${imageUrl}")`;
+
+            // Apply rotation based on pattern
+            const rotation = rotationPattern[index];
+            const rotationValue = rotation.direction === 'right' ? rotation.deg : -rotation.deg;
+            card.style.transform = `translate(-50%, -50%) rotate(${rotationValue}deg)`;
+
+            // Add data attribute for tracking
+            card.dataset.index = index;
+        });
+
+        // Function to rotate cards
+        function rotateCards(direction) {
+            cards.forEach(card => {
+                const currentIndex = parseInt(card.dataset.index);
+                let newIndex;
+
+                if (direction === 'up') {
+                    newIndex = currentIndex === 0 ? cards.length - 1 : currentIndex - 1;
+                } else {
+                    newIndex = currentIndex === cards.length - 1 ? 0 : currentIndex + 1;
+                }
+
+                card.dataset.index = newIndex;
+
+                // Apply new rotation and z-index
+                const rotation = rotationPattern[newIndex];
+                const rotationValue = rotation.direction === 'right' ? rotation.deg : -rotation.deg;
+                card.style.zIndex = cards.length - newIndex;
+                card.style.transform = `translate(-50%, -50%) rotate(${rotationValue}deg)`;
+
+                // Add hover effect only to top card
+                if (newIndex === 0) {
+                    card.style.cursor = 'pointer';
+                    card.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.4)';
+                } else {
+                    card.style.cursor = 'default';
+                    card.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+                }
+            });
+        }
+
+        // Event listeners for arrows
+        upArrow.addEventListener('click', () => rotateCards('up'));
+        downArrow.addEventListener('click', () => rotateCards('down'));
+
+        // Initialize hover effect for top card
+        cards[0].style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.4)';
+    </script>
+</body>
+
+</html>
